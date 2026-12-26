@@ -1,8 +1,4 @@
-import type {
-  ApiOperationBinding,
-  ApiRequest,
-  ApiTransportAdapter,
-} from "@ankhorage/api";
+import type { ApiRequest, ApiTransportAdapter } from "@ankhorage/api";
 
 import type { FastifyApiTransportRequest } from "../../types/fastify.js";
 import { sendFastifyApiResponse } from "./sendFastifyApiResponse.js";
@@ -14,19 +10,19 @@ export function createFastifyApiAdapter(): ApiTransportAdapter<
 > {
   return {
     toApiRequestAsync: (transport, binding) =>
-      Promise.resolve(toApiRequest(transport, binding)),
+      Promise.resolve(toFastifyApiRequest(transport, binding.operationId)),
     fromApiResponseAsync: (response, transport) =>
       Promise.resolve(sendFastifyApiResponse(response, transport)),
   };
 }
 
 /*** Normalize one Fastify request into the framework-neutral API request contract. */
-function toApiRequest(
+export function toFastifyApiRequest(
   transport: FastifyApiTransportRequest,
-  binding: ApiOperationBinding,
+  operationId: string,
 ): ApiRequest {
   return {
-    operationId: binding.operationId,
+    operationId,
     method: transport.request.method,
     params: readStringRecord(transport.request.params),
     query: readQueryRecord(transport.request.query),

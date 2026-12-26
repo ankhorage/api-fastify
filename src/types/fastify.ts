@@ -33,6 +33,13 @@ export interface RegisterFastifyApiOptions {
   readonly prefix?: string;
 }
 
+/*** Explicitly enable the authenticated SSE invalidation transport on an authorized API runtime. */
+export interface RegisterAuthorizedFastifyApiOptions extends RegisterFastifyApiOptions {
+  readonly subscription?: {
+    readonly enabled: true;
+  };
+}
+
 export interface FastifyRegisteredOperation {
   readonly binding: ApiOperationBinding;
   readonly path: string;
