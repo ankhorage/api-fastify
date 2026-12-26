@@ -11,6 +11,7 @@ import type {
   RegisterFastifyApiOptions,
 } from "../../types/fastify.js";
 import { createFastifyApiAdapter } from "./createFastifyApiAdapter.js";
+import { resolveFastifyApiPath } from "./resolveFastifyApiPath.js";
 
 /*** Register every runtime operation as a Fastify route using one shared transport adapter. */
 export async function registerFastifyApiAsync(
@@ -20,7 +21,7 @@ export async function registerFastifyApiAsync(
 ): Promise<readonly FastifyRegisteredOperation[]> {
   const adapter = createFastifyApiAdapter();
   const registered = runtime.bindings.map((binding) => {
-    const path = joinPrefix(options.prefix, binding.path);
+    const path = resolveFastifyApiPath(options.prefix, binding.path);
     const handler = createApiTransportHandler<
       FastifyApiTransportRequest,
       unknown
@@ -55,13 +56,4 @@ function toFastifyMethod(binding: ApiOperationBinding): HTTPMethods {
         `Fastify does not support API operation method ${binding.method} for ${binding.operationId}.`,
       );
   }
-}
-
-/*** Prefix one generated route without duplicating slash separators. */
-function joinPrefix(prefix: string | undefined, path: string): string {
-  if (!prefix || prefix === "/") return path;
-  const normalizedPrefix = prefix.endsWith("/") ? prefix.slice(0, -1) : prefix;
-  return path.startsWith("/")
-    ? normalizedPrefix + path
-    : normalizedPrefix + "/" + path;
 }

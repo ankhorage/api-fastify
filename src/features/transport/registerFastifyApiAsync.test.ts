@@ -136,6 +136,43 @@ describe("authorized API authorization", () => {
   });
 });
 
+describe("authorized API subscriptions", () => {
+  test("uses the prefixed SSE route and preserves the runtime authorization rejection", async () => {
+    const server = createFastifyApiServer({ logger: false });
+    servers.push(server);
+    let resolved = false;
+
+    await registerAuthorizedFastifyApiAsync(
+      server,
+      {
+        definition: healthDefinition,
+        context: healthScope,
+        resolveHandler: () =>
+          approvedHealthHandler(() => ({ body: { ok: true } })),
+        authorizeAsync: () => false,
+        subscriptions: {
+          changes: () => {
+            resolved = true;
+            return Promise.resolve({ subscribe: () => () => undefined });
+          },
+        },
+      },
+      { prefix: "/v1", subscription: { enabled: true } },
+    );
+
+    const response = await server.inject({
+      method: "GET",
+      url: "/v1/api/subscriptions/changes",
+    });
+
+    expect(response.statusCode).toBe(403);
+    expect(response.json<unknown>()).toEqual({
+      error: { code: "forbidden", operationId: "changes" },
+    });
+    expect(resolved).toBeFalse();
+  });
+});
+
 describe("authorized API registration validation", () => {
   test("preserves canonical API errors from an approved handler", async () => {
     const server = createFastifyApiServer({ logger: false });

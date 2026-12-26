@@ -6,6 +6,11 @@ import { registerTrustedExternalApiBrokerFastifyAsync } from "./registerTrustedE
 
 const servers: FastifyInstance[] = [];
 const brokerUrl = "/api/runtime/external/zefix/company/search";
+const trustedScope = {
+  appId: "app",
+  projectId: "project",
+  environment: "prod",
+};
 type BrokerOptions = Parameters<
   typeof registerTrustedExternalApiBrokerFastifyAsync
 >[1];
@@ -128,8 +133,8 @@ describe("trusted external API broker unavailable credentials", () => {
       server,
       trustedOptions({
         resolveOperationAsync: ({ request }) => ({
-          ...request,
-          credentialsRequired: true,
+          operation: { ...request, credentialsRequired: true },
+          executionContext: {},
         }),
         resolveCredentialsAsync: () => undefined,
         executeOperationAsync: () => {
@@ -214,12 +219,11 @@ function recordingOptions(calls: string[]): BrokerOptions {
     },
     resolveOperationAsync: ({ scope, request }) => {
       calls.push("operation");
-      expect(scope).toEqual({
-        appId: "app",
-        projectId: "project",
-        environment: "prod",
-      });
-      return { ...request, credentialsRequired: true };
+      expect(scope).toEqual(trustedScope);
+      return {
+        operation: { ...request, credentialsRequired: true },
+        executionContext: {},
+      };
     },
     validateInputAsync: ({ input }) => {
       calls.push("validate");
@@ -248,7 +252,10 @@ function trustedOptions(overrides: Partial<BrokerOptions> = {}): BrokerOptions {
       environment: "prod",
     }),
     authorizeAsync: () => true,
-    resolveOperationAsync: ({ request }) => ({ ...request }),
+    resolveOperationAsync: ({ request }) => ({
+      operation: { ...request },
+      executionContext: {},
+    }),
     validateInputAsync: ({ input }) => input,
     resolveCredentialsAsync: () => ({ values: { token: "server-only" } }),
     executeOperationAsync: () => ({ status: 200, publicBody: { ok: true } }),

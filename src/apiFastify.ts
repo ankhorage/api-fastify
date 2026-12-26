@@ -15,6 +15,7 @@ export type {
   FastifyRequest,
   FastifyServerOptions,
   FastifyTrustedExternalApiBrokerRoute,
+  RegisterAuthorizedFastifyApiOptions,
   RegisterFastifyApiOptions,
   RegisterTrustedExternalApiBrokerFastifyOptions,
 } from "./types/fastify.js";
