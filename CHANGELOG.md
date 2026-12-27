@@ -1,5 +1,13 @@
 # @ankhorage/api-fastify
 
+## 0.5.1
+
+### Patch Changes
+
+- 59af354: Keep the headers configured on the reply, including CORS, on the authorized SSE subscription
+  response, and send the response headers as soon as the subscription is accepted instead of with the
+  first invalidation.
+
 ## 0.5.0
 
 ### Minor Changes

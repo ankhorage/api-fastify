@@ -348,7 +348,7 @@
     "signatures": [],
     "members": [
       {
-        "name": "__@asyncDispose@1682",
+        "name": "__@asyncDispose@1683",
         "kind": "method",
         "type": "() => Promise<undefined>",
         "required": true,

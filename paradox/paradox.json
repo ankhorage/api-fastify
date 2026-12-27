@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.5.0",
+      "value": "v0.5.1",
       "color": "cb3837"
     },
     {
@@ -278,6 +278,14 @@
       "exports": [
         "registerFastifyApiAsync"
       ]
+    },
+    {
+      "path": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/apiFastify.ts"
+      ],
+      "exports": []
     },
     {
       "path": "src/features/transport/registerFastifyApiSubscriptionAsync.ts",
@@ -722,7 +730,7 @@
       "signatures": [],
       "members": [
         {
-          "name": "__@asyncDispose@1682",
+          "name": "__@asyncDispose@1683",
           "kind": "method",
           "type": "() => Promise<undefined>",
           "required": true,
@@ -2593,6 +2601,39 @@
       }
     },
     {
+      "name": "createFixtureAsync",
+      "description": "Serve one authorized subscription under a route prefix behind a restrictive CORS policy.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts",
+        "line": 93,
+        "column": 1
+      }
+    },
+    {
+      "name": "createComposition",
+      "description": "Declare the one read that bounds what the subscription may announce.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts",
+        "line": 138,
+        "column": 1
+      }
+    },
+    {
+      "name": "openStreamAsync",
+      "description": "Resolve as soon as the response headers arrive, and collect whatever follows.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts",
+        "line": 188,
+        "column": 1
+      }
+    },
+    {
       "name": "registerFastifyApiSubscriptionAsync",
       "description": "Register the opt-in authorized invalidation stream.\n\nConsumers open `GET <prefix><definition.basePath>/subscriptions/:operationId` with their normal\nauthentication headers. A successful response is `text/event-stream`; each invalidation is\nframed as `event: invalidation` and `data: {\"capabilities\":[...]}` followed by a blank line.\nThe route delegates authorization and source selection to the composed `ApiRuntime`.",
       "see": [],
@@ -2604,13 +2645,24 @@
       }
     },
     {
+      "name": "openFastifySseStream",
+      "description": "Commit the stream response once and send its headers immediately. Hijacking bypasses the Fastify\nreply, so the headers already configured on it, such as CORS, are carried over explicitly.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts",
+        "line": 61,
+        "column": 1
+      }
+    },
+    {
       "name": "readOperationId",
       "description": "Read the only client-selected subscription identifier from the fixed Fastify route.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts",
-        "line": 59,
+        "line": 77,
         "column": 1
       }
     },
@@ -2621,7 +2673,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts",
-        "line": 73,
+        "line": 91,
         "column": 1
       }
     },
@@ -2632,7 +2684,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts",
-        "line": 78,
+        "line": 96,
         "column": 9
       }
     },
@@ -2988,6 +3040,11 @@
         "sourcePath": "src/features/transport/registerFastifyApiAsync.ts"
       },
       {
+        "fromPath": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts",
+        "toPath": "src/apiFastify.ts",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts"
+      },
+      {
         "fromPath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts",
         "toPath": "src/types/fastify.ts",
         "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts"
@@ -3337,6 +3394,114 @@
         "sourcePath": "src/features/transport/registerFastifyApiAsync.ts"
       },
       {
+        "fromSymbol": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts",
+        "toSymbol": "afterEach",
+        "callExpression": "afterEach",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts",
+        "toSymbol": "createFixtureAsync",
+        "callExpression": "createFixtureAsync",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts",
+        "toSymbol": "openAsync",
+        "callExpression": "fixture.openAsync",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts",
+        "toSymbol": "emit",
+        "callExpression": "fixture.emit",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts",
+        "toSymbol": "close",
+        "callExpression": "stream.close",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts",
+        "toSymbol": "disposals",
+        "callExpression": "fixture.disposals",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts",
+        "toSymbol": "revoke",
+        "callExpression": "fixture.revoke",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts"
+      },
+      {
+        "fromSymbol": "createFixtureAsync",
+        "toSymbol": "createFastifyApiServer",
+        "callExpression": "createFastifyApiServer",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts"
+      },
+      {
+        "fromSymbol": "createFixtureAsync",
+        "toSymbol": "registerFastifyCorsAsync",
+        "callExpression": "registerFastifyCorsAsync",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts"
+      },
+      {
+        "fromSymbol": "createFixtureAsync",
+        "toSymbol": "registerAuthorizedFastifyApiAsync",
+        "callExpression": "registerAuthorizedFastifyApiAsync",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts"
+      },
+      {
+        "fromSymbol": "createFixtureAsync",
+        "toSymbol": "createComposition",
+        "callExpression": "createComposition",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts",
+        "toSymbol": "listener",
+        "callExpression": "listener",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts"
+      },
+      {
+        "fromSymbol": "openAsync",
+        "toSymbol": "openStreamAsync",
+        "callExpression": "openStreamAsync",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts"
+      },
+      {
+        "fromSymbol": "authorizeAsync",
+        "toSymbol": "isAuthorized",
+        "callExpression": "isAuthorized",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts",
+        "toSymbol": "openRequest",
+        "callExpression": "openRequest",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.test.ts"
+      },
+      {
         "fromSymbol": "registerFastifyApiSubscriptionAsync",
         "toSymbol": "resolveFastifyApiPath",
         "callExpression": "resolveFastifyApiPath",
@@ -3356,6 +3521,12 @@
       },
       {
         "fromSymbol": "listener",
+        "toSymbol": "openFastifySseStream",
+        "callExpression": "openFastifySseStream",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts"
+      },
+      {
+        "fromSymbol": "listener",
         "toSymbol": "formatFastifySseInvalidation",
         "callExpression": "formatFastifySseInvalidation",
         "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts"
@@ -3364,6 +3535,12 @@
         "fromSymbol": "src/features/transport/registerFastifyApiSubscriptionAsync.ts",
         "toSymbol": "sendFastifyApiResponse",
         "callExpression": "sendFastifyApiResponse",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/transport/registerFastifyApiSubscriptionAsync.ts",
+        "toSymbol": "openFastifySseStream",
+        "callExpression": "openFastifySseStream",
         "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts"
       },
       {
