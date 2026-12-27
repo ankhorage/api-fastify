@@ -31,7 +31,11 @@ export function registerFastifyApiSubscriptionAsync(
     const result = await runtime.subscribeAsync({
       request: toFastifyApiRequest({ request, reply }, readOperationId(request.params)),
       signal: request.signal,
-      listener: (invalidation) => reply.raw.write(formatFastifySseInvalidation(invalidation)),
+      listener: (invalidation) => {
+        // A source may invalidate before the subscribe call returns.
+        openFastifySseStream(reply);
+        reply.raw.write(formatFastifySseInvalidation(invalidation));
+      },
     });
 
     if (result.status === 'rejected') {
@@ -43,16 +47,30 @@ export function registerFastifyApiSubscriptionAsync(
       return;
     }
 
-    reply.hijack();
-    reply.raw.writeHead(200, {
-      'cache-control': 'no-cache, no-transform',
-      connection: 'keep-alive',
-      'content-type': 'text/event-stream; charset=utf-8',
-    });
+    openFastifySseStream(reply);
     attachFastifySubscriptionDisposal(request.signal, reply, result.dispose);
   });
 
   return Promise.resolve();
+}
+
+/***
+ * Commit the stream response once and send its headers immediately. Hijacking bypasses the Fastify
+ * reply, so the headers already configured on it, such as CORS, are carried over explicitly.
+ */
+function openFastifySseStream(reply: FastifyReply): void {
+  if (reply.raw.headersSent) return;
+
+  reply.hijack();
+  for (const [name, value] of Object.entries(reply.getHeaders())) {
+    if (value !== undefined) reply.raw.setHeader(name, value);
+  }
+  reply.raw.writeHead(200, {
+    'cache-control': 'no-cache, no-transform',
+    connection: 'keep-alive',
+    'content-type': 'text/event-stream; charset=utf-8',
+  });
+  reply.raw.flushHeaders();
 }
 
 /*** Read the only client-selected subscription identifier from the fixed Fastify route. */
