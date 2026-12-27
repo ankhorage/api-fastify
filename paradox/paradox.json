@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.4.0",
+      "value": "v0.5.0",
       "color": "cb3837"
     },
     {
@@ -32,14 +32,14 @@
     {
       "id": "eslint",
       "label": "eslint",
-      "value": "checked",
-      "color": "0a7f3f"
+      "value": "configured",
+      "color": "2563eb"
     },
     {
       "id": "prettier",
       "label": "prettier",
-      "value": "checked",
-      "color": "0a7f3f"
+      "value": "configured",
+      "color": "2563eb"
     },
     {
       "id": "build",
@@ -70,7 +70,7 @@
       "title": "Basic Usage",
       "description": "Create a framework-neutral API runtime and expose it through Fastify without moving application\nhandlers into Fastify request/reply code.",
       "language": "ts",
-      "code": "const runtime = createApiRuntime({\n  definition: {\n    id: \"health-api\",\n    origin: \"internal\",\n    protocol: \"rest\",\n    basePath: \"/api\",\n    endpoints: {\n      health: {\n        id: \"health\",\n        kind: \"http\",\n        operations: {\n          \"health.read\": {\n            id: \"health.read\",\n            protocol: \"http\",\n            intent: \"read\",\n            method: \"GET\",\n            path: \"/health\",\n          },\n        },\n      },\n    },\n  },\n  handlers: {\n    \"health.read\": () => ({ body: { ok: true } }),\n  },\n});",
+      "code": "const runtime = createApiRuntime({\n  definition: {\n    id: 'health-api',\n    origin: 'internal',\n    protocol: 'rest',\n    basePath: '/api',\n    endpoints: {\n      health: {\n        id: 'health',\n        kind: 'http',\n        operations: {\n          'health.read': {\n            id: 'health.read',\n            protocol: 'http',\n            intent: 'read',\n            method: 'GET',\n            path: '/health',\n          },\n        },\n      },\n    },\n  },\n  handlers: {\n    'health.read': () => ({ body: { ok: true } }),\n  },\n});",
       "sourcePath": "examples/basic-usage/index.ts",
       "isReadme": true,
       "see": [],
@@ -135,6 +135,7 @@
         "FastifyServerOptions",
         "FastifyTrustedExternalApiBrokerRoute",
         "registerAuthorizedFastifyApiAsync",
+        "RegisterAuthorizedFastifyApiOptions",
         "registerFastifyApiAsync",
         "RegisterFastifyApiOptions",
         "registerFastifyCorsAsync",
@@ -219,10 +220,29 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/transport/sendFastifyApiResponse.ts",
+        "src/features/transport/utils/isRecord.ts",
+        "src/features/transport/utils/readStringRecord.ts",
         "src/types/fastify.ts"
       ],
       "exports": [
-        "createFastifyApiAdapter"
+        "createFastifyApiAdapter",
+        "toFastifyApiRequest"
+      ]
+    },
+    {
+      "path": "src/features/transport/formatFastifySseInvalidation.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/transport/formatFastifySseInvalidation.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/transport/formatFastifySseInvalidation.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "formatFastifySseInvalidation"
       ]
     },
     {
@@ -230,6 +250,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/transport/registerFastifyApiAsync.ts",
+        "src/features/transport/registerFastifyApiSubscriptionAsync.ts",
         "src/types/fastify.ts"
       ],
       "exports": [
@@ -251,10 +272,25 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/transport/createFastifyApiAdapter.ts",
+        "src/features/transport/resolveFastifyApiPath.ts",
         "src/types/fastify.ts"
       ],
       "exports": [
         "registerFastifyApiAsync"
+      ]
+    },
+    {
+      "path": "src/features/transport/registerFastifyApiSubscriptionAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/transport/createFastifyApiAdapter.ts",
+        "src/features/transport/formatFastifySseInvalidation.ts",
+        "src/features/transport/resolveFastifyApiPath.ts",
+        "src/features/transport/sendFastifyApiResponse.ts",
+        "src/types/fastify.ts"
+      ],
+      "exports": [
+        "registerFastifyApiSubscriptionAsync"
       ]
     },
     {
@@ -271,10 +307,20 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/transport/sendFastifyApiResponse.ts",
+        "src/features/transport/utils/isRecord.ts",
+        "src/features/transport/utils/readStringRecord.ts",
         "src/types/fastify.ts"
       ],
       "exports": [
         "registerTrustedExternalApiBrokerFastifyAsync"
+      ]
+    },
+    {
+      "path": "src/features/transport/resolveFastifyApiPath.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveFastifyApiPath"
       ]
     },
     {
@@ -285,6 +331,24 @@
       ],
       "exports": [
         "sendFastifyApiResponse"
+      ]
+    },
+    {
+      "path": "src/features/transport/utils/isRecord.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "isRecord"
+      ]
+    },
+    {
+      "path": "src/features/transport/utils/readStringRecord.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/transport/utils/isRecord.ts"
+      ],
+      "exports": [
+        "readStringRecord"
       ]
     },
     {
@@ -302,6 +366,7 @@
         "FastifyRequest",
         "FastifyServerOptions",
         "FastifyTrustedExternalApiBrokerRoute",
+        "RegisterAuthorizedFastifyApiOptions",
         "RegisterFastifyApiOptions",
         "RegisterTrustedExternalApiBrokerFastifyOptions"
       ]
@@ -319,7 +384,7 @@
       "modulePath": "node_modules/@ankhorage/api/dist/types/api.d.ts",
       "sourceLocation": {
         "filePath": "node_modules/@ankhorage/api/dist/types/api.d.ts",
-        "line": 66,
+        "line": 108,
         "column": 1
       },
       "exportPaths": [
@@ -343,6 +408,13 @@
           "description": null
         },
         {
+          "name": "database",
+          "kind": "property",
+          "type": "ApiDatabaseComposition",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "definition",
           "kind": "property",
           "type": "InternalRestApiDefinition",
@@ -354,6 +426,13 @@
           "kind": "property",
           "type": "ApiHandlerResolver",
           "required": true,
+          "description": null
+        },
+        {
+          "name": "subscriptions",
+          "kind": "property",
+          "type": "Readonly<Record<string, ApiSubscriptionHandler>>",
+          "required": false,
           "description": null
         }
       ],
@@ -370,7 +449,7 @@
       "modulePath": "src/features/transport/createFastifyApiAdapter.ts",
       "sourceLocation": {
         "filePath": "src/features/transport/createFastifyApiAdapter.ts",
-        "line": 11,
+        "line": 10,
         "column": 1
       },
       "exportPaths": [
@@ -401,7 +480,7 @@
       "modulePath": "src/features/host/createFastifyApiServer.ts",
       "sourceLocation": {
         "filePath": "src/features/host/createFastifyApiServer.ts",
-        "line": 7,
+        "line": 4,
         "column": 1
       },
       "exportPaths": [
@@ -440,7 +519,7 @@
       "modulePath": "src/types/fastify.ts",
       "sourceLocation": {
         "filePath": "src/types/fastify.ts",
-        "line": 24,
+        "line": 20,
         "column": 1
       },
       "exportPaths": [
@@ -480,7 +559,7 @@
       "modulePath": "src/types/fastify.ts",
       "sourceLocation": {
         "filePath": "src/types/fastify.ts",
-        "line": 30,
+        "line": 26,
         "column": 1
       },
       "exportPaths": [
@@ -643,7 +722,7 @@
       "signatures": [],
       "members": [
         {
-          "name": "__@asyncDispose@1584",
+          "name": "__@asyncDispose@1682",
           "kind": "method",
           "type": "() => Promise<undefined>",
           "required": true,
@@ -1195,7 +1274,7 @@
       "modulePath": "src/types/fastify.ts",
       "sourceLocation": {
         "filePath": "src/types/fastify.ts",
-        "line": 36,
+        "line": 39,
         "column": 1
       },
       "exportPaths": [
@@ -2040,7 +2119,7 @@
       "modulePath": "src/features/transport/registerAuthorizedFastifyApiAsync.ts",
       "sourceLocation": {
         "filePath": "src/features/transport/registerAuthorizedFastifyApiAsync.ts",
-        "line": 14,
+        "line": 17,
         "column": 1
       },
       "exportPaths": [
@@ -2050,11 +2129,11 @@
         "ComposeAuthorizedApiRuntimeOptions",
         "FastifyInstance",
         "FastifyRegisteredOperation",
-        "RegisterFastifyApiOptions"
+        "RegisterAuthorizedFastifyApiOptions"
       ],
       "signatures": [
         {
-          "label": "(server: FastifyInstance<import(\"fastify\").RawServerDefault, import(\"node:http\").IncomingMessage, import(\"node:http\").ServerResponse<import(\"node:http\").IncomingMessage>, import(\"fastify\").FastifyBaseLogger, import(\"fastify\").FastifyTypeProviderDefault>, composition: ComposeAuthorizedApiRuntimeOptions, options?: RegisterFastifyApiOptions) => Promise<readonly FastifyRegisteredOperation[]>",
+          "label": "(server: FastifyInstance<import(\"fastify\").RawServerDefault, import(\"node:http\").IncomingMessage, import(\"node:http\").ServerResponse<import(\"node:http\").IncomingMessage>, import(\"fastify\").FastifyBaseLogger, import(\"fastify\").FastifyTypeProviderDefault>, composition: ComposeAuthorizedApiRuntimeOptions, options?: RegisterAuthorizedFastifyApiOptions) => Promise<readonly FastifyRegisteredOperation[]>",
           "parameters": [
             {
               "name": "composition",
@@ -2064,7 +2143,7 @@
             },
             {
               "name": "options",
-              "type": "RegisterFastifyApiOptions",
+              "type": "RegisterAuthorizedFastifyApiOptions",
               "required": false,
               "description": null
             },
@@ -2083,6 +2162,43 @@
       "structuredRows": []
     },
     {
+      "name": "RegisterAuthorizedFastifyApiOptions",
+      "title": null,
+      "description": "Explicitly enable the authenticated SSE invalidation transport on an authorized API runtime.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/fastify.ts",
+      "sourceLocation": {
+        "filePath": "src/types/fastify.ts",
+        "line": 33,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/apiFastify.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "prefix",
+          "kind": "property",
+          "type": "string",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "subscription",
+          "kind": "property",
+          "type": "{ readonly enabled: true; }",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "registerFastifyApiAsync",
       "title": null,
       "description": "Register every runtime operation as a Fastify route using one shared transport adapter.",
@@ -2093,7 +2209,7 @@
       "modulePath": "src/features/transport/registerFastifyApiAsync.ts",
       "sourceLocation": {
         "filePath": "src/features/transport/registerFastifyApiAsync.ts",
-        "line": 16,
+        "line": 19,
         "column": 1
       },
       "exportPaths": [
@@ -2145,7 +2261,7 @@
       "modulePath": "src/types/fastify.ts",
       "sourceLocation": {
         "filePath": "src/types/fastify.ts",
-        "line": 32,
+        "line": 28,
         "column": 1
       },
       "exportPaths": [
@@ -2220,7 +2336,7 @@
       "modulePath": "src/features/transport/registerTrustedExternalApiBrokerFastifyAsync.ts",
       "sourceLocation": {
         "filePath": "src/features/transport/registerTrustedExternalApiBrokerFastifyAsync.ts",
-        "line": 21,
+        "line": 24,
         "column": 1
       },
       "exportPaths": [
@@ -2266,7 +2382,7 @@
       "modulePath": "src/types/fastify.ts",
       "sourceLocation": {
         "filePath": "src/types/fastify.ts",
-        "line": 42,
+        "line": 45,
         "column": 1
       },
       "exportPaths": [
@@ -2281,7 +2397,7 @@
         {
           "name": "authenticateCallerAsync",
           "kind": "property",
-          "type": "(request: FastifyRequest) => FastifyAuthenticatedCaller | undefined | Promise<FastifyAuthenticatedCaller | undefined>",
+          "type": "(request: FastifyRequest) => FastifyAuthenticatedCaller | Promise<FastifyAuthenticatedCaller | undefined> | undefined",
           "required": true,
           "description": null
         },
@@ -2295,35 +2411,35 @@
         {
           "name": "executeOperationAsync",
           "kind": "property",
-          "type": "(input: { readonly operation: import(\"@ankhorage/api\").TrustedExternalApiOperation; readonly input: unknown; readonly credentials?: import(\"@ankhorage/api\").TrustedExternalApiCredentials; }) => import(\"@ankhorage/api\").TrustedExternalApiExecutionResult | Promise<import(\"@ankhorage/api\").TrustedExternalApiExecutionResult>",
+          "type": "(input: { readonly executionContext: unknown; readonly input: unknown; readonly operation: import(\"@ankhorage/api\").TrustedExternalApiOperation; readonly credentials?: import(\"@ankhorage/api\").TrustedExternalApiCredentials; readonly signal?: AbortSignal; }) => Promise<import(\"@ankhorage/api\").TrustedExternalApiExecutionResult> | import(\"@ankhorage/api\").TrustedExternalApiExecutionResult",
           "required": true,
           "description": null
         },
         {
           "name": "resolveCredentialsAsync",
           "kind": "property",
-          "type": "(input: { readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; readonly operation: import(\"@ankhorage/api\").TrustedExternalApiOperation; }) => import(\"@ankhorage/api\").TrustedExternalApiCredentials | undefined | Promise<import(\"@ankhorage/api\").TrustedExternalApiCredentials | undefined>",
+          "type": "(input: { readonly caller: TrustedExternalApiBrokerContext[\"caller\"]; readonly executionContext: unknown; readonly operation: import(\"@ankhorage/api\").TrustedExternalApiOperation; readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; }) => Promise<import(\"@ankhorage/api\").TrustedExternalApiCredentials | undefined> | import(\"@ankhorage/api\").TrustedExternalApiCredentials | undefined",
           "required": true,
           "description": null
         },
         {
           "name": "resolveOperationAsync",
           "kind": "property",
-          "type": "(input: { readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; readonly request: import(\"@ankhorage/api\").TrustedExternalApiBrokerRequest; }) => import(\"@ankhorage/api\").TrustedExternalApiOperation | undefined | Promise<import(\"@ankhorage/api\").TrustedExternalApiOperation | undefined>",
+          "type": "(input: { readonly request: import(\"@ankhorage/api\").TrustedExternalApiBrokerRequest; readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; }) => import(\"@ankhorage/api\").TrustedExternalApiResolvedOperation<unknown> | Promise<import(\"@ankhorage/api\").TrustedExternalApiResolvedOperation<unknown> | undefined> | undefined",
           "required": true,
           "description": null
         },
         {
           "name": "resolveScopeAsync",
           "kind": "property",
-          "type": "(input: { readonly request: FastifyRequest; readonly caller: FastifyAuthenticatedCaller; }) => TrustedExternalApiBrokerContext[\"scope\"] | undefined | Promise<TrustedExternalApiBrokerContext[\"scope\"] | undefined>",
+          "type": "(input: { readonly caller: FastifyAuthenticatedCaller; readonly request: FastifyRequest; }) => Promise<TrustedExternalApiBrokerContext[\"scope\"] | undefined> | TrustedExternalApiBrokerContext[\"scope\"] | undefined",
           "required": true,
           "description": null
         },
         {
           "name": "validateInputAsync",
           "kind": "property",
-          "type": "(input: { readonly operation: import(\"@ankhorage/api\").TrustedExternalApiOperation; readonly input: unknown; }) => unknown",
+          "type": "(input: { readonly input: unknown; readonly operation: import(\"@ankhorage/api\").TrustedExternalApiOperation; }) => unknown",
           "required": true,
           "description": null
         }
@@ -2351,7 +2467,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/createApiAdapterCliProvider.ts",
-        "line": 9,
+        "line": 10,
         "column": 1
       }
     },
@@ -2362,7 +2478,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/host/createFastifyApiServer.ts",
-        "line": 7,
+        "line": 4,
         "column": 1
       }
     },
@@ -2384,29 +2500,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/transport/createFastifyApiAdapter.ts",
-        "line": 11,
+        "line": 10,
         "column": 1
       }
     },
     {
-      "name": "toApiRequest",
+      "name": "toFastifyApiRequest",
       "description": "Normalize one Fastify request into the framework-neutral API request contract.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/transport/createFastifyApiAdapter.ts",
-        "line": 24,
-        "column": 1
-      }
-    },
-    {
-      "name": "readStringRecord",
-      "description": "Normalize unknown route params into string values.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/transport/createFastifyApiAdapter.ts",
-        "line": 41,
+        "line": 23,
         "column": 1
       }
     },
@@ -2417,7 +2522,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/transport/createFastifyApiAdapter.ts",
-        "line": 51,
+        "line": 38,
         "column": 1
       }
     },
@@ -2428,18 +2533,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/transport/createFastifyApiAdapter.ts",
-        "line": 72,
+        "line": 57,
         "column": 1
       }
     },
     {
-      "name": "isRecord",
-      "description": "Detect a record at the external transport boundary.",
+      "name": "formatFastifySseInvalidation",
+      "description": "Serialize only the canonical invalidation payload with standard Server-Sent Event framing.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/transport/createFastifyApiAdapter.ts",
-        "line": 85,
+        "filePath": "src/features/transport/formatFastifySseInvalidation.ts",
+        "line": 4,
         "column": 1
       }
     },
@@ -2450,7 +2555,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/transport/registerAuthorizedFastifyApiAsync.ts",
-        "line": 14,
+        "line": 17,
         "column": 1
       }
     },
@@ -2461,7 +2566,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/transport/registerFastifyApiAsync.test.ts",
-        "line": 209,
+        "line": 231,
         "column": 1
       }
     },
@@ -2472,7 +2577,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/transport/registerFastifyApiAsync.ts",
-        "line": 16,
+        "line": 19,
         "column": 1
       }
     },
@@ -2483,19 +2588,52 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/transport/registerFastifyApiAsync.ts",
-        "line": 43,
+        "line": 47,
         "column": 1
       }
     },
     {
-      "name": "joinPrefix",
-      "description": "Prefix one generated route without duplicating slash separators.",
+      "name": "registerFastifyApiSubscriptionAsync",
+      "description": "Register the opt-in authorized invalidation stream.\n\nConsumers open `GET <prefix><definition.basePath>/subscriptions/:operationId` with their normal\nauthentication headers. A successful response is `text/event-stream`; each invalidation is\nframed as `event: invalidation` and `data: {\"capabilities\":[...]}` followed by a blank line.\nThe route delegates authorization and source selection to the composed `ApiRuntime`.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/transport/registerFastifyApiAsync.ts",
-        "line": 61,
+        "filePath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts",
+        "line": 20,
         "column": 1
+      }
+    },
+    {
+      "name": "readOperationId",
+      "description": "Read the only client-selected subscription identifier from the fixed Fastify route.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts",
+        "line": 59,
+        "column": 1
+      }
+    },
+    {
+      "name": "attachFastifySubscriptionDisposal",
+      "description": "Dispose the runtime subscription when Fastify observes either request abort or response close.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts",
+        "line": 73,
+        "column": 1
+      }
+    },
+    {
+      "name": "close",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts",
+        "line": 78,
+        "column": 9
       }
     },
     {
@@ -2505,7 +2643,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/transport/registerTrustedExternalApiBrokerFastifyAsync.test.ts",
-        "line": 174,
+        "line": 177,
         "column": 1
       }
     },
@@ -2516,7 +2654,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/transport/registerTrustedExternalApiBrokerFastifyAsync.test.ts",
-        "line": 181,
+        "line": 184,
         "column": 1
       }
     },
@@ -2527,7 +2665,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/transport/registerTrustedExternalApiBrokerFastifyAsync.test.ts",
-        "line": 190,
+        "line": 193,
         "column": 1
       }
     },
@@ -2538,7 +2676,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/transport/registerTrustedExternalApiBrokerFastifyAsync.test.ts",
-        "line": 242,
+        "line": 244,
         "column": 1
       }
     },
@@ -2549,7 +2687,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/transport/registerTrustedExternalApiBrokerFastifyAsync.ts",
-        "line": 21,
+        "line": 24,
         "column": 1
       }
     },
@@ -2560,7 +2698,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/transport/registerTrustedExternalApiBrokerFastifyAsync.ts",
-        "line": 69,
+        "line": 72,
         "column": 1
       }
     },
@@ -2571,7 +2709,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/transport/registerTrustedExternalApiBrokerFastifyAsync.ts",
-        "line": 81,
+        "line": 84,
         "column": 1
       }
     },
@@ -2582,7 +2720,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/transport/registerTrustedExternalApiBrokerFastifyAsync.ts",
-        "line": 95,
+        "line": 98,
         "column": 1
       }
     },
@@ -2593,29 +2731,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/transport/registerTrustedExternalApiBrokerFastifyAsync.ts",
-        "line": 115,
+        "line": 116,
         "column": 1
       }
     },
     {
-      "name": "readStringRecord",
-      "description": "Normalize Fastify route params into string values.",
+      "name": "resolveFastifyApiPath",
+      "description": "Join a Fastify API prefix and an absolute API path without duplicate separators.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/transport/registerTrustedExternalApiBrokerFastifyAsync.ts",
-        "line": 125,
-        "column": 1
-      }
-    },
-    {
-      "name": "isRecord",
-      "description": "Detect one record at the Fastify transport boundary.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/transport/registerTrustedExternalApiBrokerFastifyAsync.ts",
-        "line": 135,
+        "filePath": "src/features/transport/resolveFastifyApiPath.ts",
+        "line": 2,
         "column": 1
       }
     },
@@ -2627,6 +2754,28 @@
       "sourceLocation": {
         "filePath": "src/features/transport/sendFastifyApiResponse.ts",
         "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRecord",
+      "description": "Detect a record at the Fastify transport boundary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/transport/utils/isRecord.ts",
+        "line": 2,
+        "column": 1
+      }
+    },
+    {
+      "name": "readStringRecord",
+      "description": "Normalize unknown Fastify route params into string values.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/transport/utils/readStringRecord.ts",
+        "line": 4,
         "column": 1
       }
     }
@@ -2779,6 +2928,21 @@
         "sourcePath": "src/features/transport/createFastifyApiAdapter.ts"
       },
       {
+        "fromPath": "src/features/transport/createFastifyApiAdapter.ts",
+        "toPath": "src/features/transport/utils/isRecord.ts",
+        "sourcePath": "src/features/transport/createFastifyApiAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/transport/createFastifyApiAdapter.ts",
+        "toPath": "src/features/transport/utils/readStringRecord.ts",
+        "sourcePath": "src/features/transport/createFastifyApiAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/transport/formatFastifySseInvalidation.test.ts",
+        "toPath": "src/features/transport/formatFastifySseInvalidation.ts",
+        "sourcePath": "src/features/transport/formatFastifySseInvalidation.test.ts"
+      },
+      {
         "fromPath": "src/features/transport/registerAuthorizedFastifyApiAsync.ts",
         "toPath": "src/types/fastify.ts",
         "sourcePath": "src/features/transport/registerAuthorizedFastifyApiAsync.ts"
@@ -2786,6 +2950,11 @@
       {
         "fromPath": "src/features/transport/registerAuthorizedFastifyApiAsync.ts",
         "toPath": "src/features/transport/registerFastifyApiAsync.ts",
+        "sourcePath": "src/features/transport/registerAuthorizedFastifyApiAsync.ts"
+      },
+      {
+        "fromPath": "src/features/transport/registerAuthorizedFastifyApiAsync.ts",
+        "toPath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts",
         "sourcePath": "src/features/transport/registerAuthorizedFastifyApiAsync.ts"
       },
       {
@@ -2814,6 +2983,36 @@
         "sourcePath": "src/features/transport/registerFastifyApiAsync.ts"
       },
       {
+        "fromPath": "src/features/transport/registerFastifyApiAsync.ts",
+        "toPath": "src/features/transport/resolveFastifyApiPath.ts",
+        "sourcePath": "src/features/transport/registerFastifyApiAsync.ts"
+      },
+      {
+        "fromPath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts",
+        "toPath": "src/types/fastify.ts",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts"
+      },
+      {
+        "fromPath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts",
+        "toPath": "src/features/transport/createFastifyApiAdapter.ts",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts"
+      },
+      {
+        "fromPath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts",
+        "toPath": "src/features/transport/formatFastifySseInvalidation.ts",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts"
+      },
+      {
+        "fromPath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts",
+        "toPath": "src/features/transport/resolveFastifyApiPath.ts",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts"
+      },
+      {
+        "fromPath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts",
+        "toPath": "src/features/transport/sendFastifyApiResponse.ts",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts"
+      },
+      {
         "fromPath": "src/features/transport/registerTrustedExternalApiBrokerFastifyAsync.test.ts",
         "toPath": "src/features/host/createFastifyApiServer.ts",
         "sourcePath": "src/features/transport/registerTrustedExternalApiBrokerFastifyAsync.test.ts"
@@ -2834,9 +3033,24 @@
         "sourcePath": "src/features/transport/registerTrustedExternalApiBrokerFastifyAsync.ts"
       },
       {
+        "fromPath": "src/features/transport/registerTrustedExternalApiBrokerFastifyAsync.ts",
+        "toPath": "src/features/transport/utils/isRecord.ts",
+        "sourcePath": "src/features/transport/registerTrustedExternalApiBrokerFastifyAsync.ts"
+      },
+      {
+        "fromPath": "src/features/transport/registerTrustedExternalApiBrokerFastifyAsync.ts",
+        "toPath": "src/features/transport/utils/readStringRecord.ts",
+        "sourcePath": "src/features/transport/registerTrustedExternalApiBrokerFastifyAsync.ts"
+      },
+      {
         "fromPath": "src/features/transport/sendFastifyApiResponse.ts",
         "toPath": "src/types/fastify.ts",
         "sourcePath": "src/features/transport/sendFastifyApiResponse.ts"
+      },
+      {
+        "fromPath": "src/features/transport/utils/readStringRecord.ts",
+        "toPath": "src/features/transport/utils/isRecord.ts",
+        "sourcePath": "src/features/transport/utils/readStringRecord.ts"
       }
     ],
     "calls": [
@@ -2956,8 +3170,8 @@
       },
       {
         "fromSymbol": "toApiRequestAsync",
-        "toSymbol": "toApiRequest",
-        "callExpression": "toApiRequest",
+        "toSymbol": "toFastifyApiRequest",
+        "callExpression": "toFastifyApiRequest",
         "sourcePath": "src/features/transport/createFastifyApiAdapter.ts"
       },
       {
@@ -2967,27 +3181,21 @@
         "sourcePath": "src/features/transport/createFastifyApiAdapter.ts"
       },
       {
-        "fromSymbol": "toApiRequest",
+        "fromSymbol": "toFastifyApiRequest",
         "toSymbol": "readStringRecord",
         "callExpression": "readStringRecord",
         "sourcePath": "src/features/transport/createFastifyApiAdapter.ts"
       },
       {
-        "fromSymbol": "toApiRequest",
+        "fromSymbol": "toFastifyApiRequest",
         "toSymbol": "readQueryRecord",
         "callExpression": "readQueryRecord",
         "sourcePath": "src/features/transport/createFastifyApiAdapter.ts"
       },
       {
-        "fromSymbol": "toApiRequest",
+        "fromSymbol": "toFastifyApiRequest",
         "toSymbol": "readHeaders",
         "callExpression": "readHeaders",
-        "sourcePath": "src/features/transport/createFastifyApiAdapter.ts"
-      },
-      {
-        "fromSymbol": "readStringRecord",
-        "toSymbol": "isRecord",
-        "callExpression": "isRecord",
         "sourcePath": "src/features/transport/createFastifyApiAdapter.ts"
       },
       {
@@ -2997,15 +3205,45 @@
         "sourcePath": "src/features/transport/createFastifyApiAdapter.ts"
       },
       {
-        "fromSymbol": "registerAuthorizedFastifyApiAsync",
-        "toSymbol": "registerFastifyApiAsync",
-        "callExpression": "registerFastifyApiAsync",
-        "sourcePath": "src/features/transport/registerAuthorizedFastifyApiAsync.ts"
+        "fromSymbol": "src/features/transport/formatFastifySseInvalidation.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/transport/formatFastifySseInvalidation.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/transport/formatFastifySseInvalidation.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/transport/formatFastifySseInvalidation.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/transport/formatFastifySseInvalidation.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/transport/formatFastifySseInvalidation.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/transport/formatFastifySseInvalidation.test.ts",
+        "toSymbol": "formatFastifySseInvalidation",
+        "callExpression": "formatFastifySseInvalidation",
+        "sourcePath": "src/features/transport/formatFastifySseInvalidation.test.ts"
       },
       {
         "fromSymbol": "registerAuthorizedFastifyApiAsync",
         "toSymbol": "composeAuthorizedApiRuntime",
         "callExpression": "composeAuthorizedApiRuntime",
+        "sourcePath": "src/features/transport/registerAuthorizedFastifyApiAsync.ts"
+      },
+      {
+        "fromSymbol": "registerAuthorizedFastifyApiAsync",
+        "toSymbol": "registerFastifyApiSubscriptionAsync",
+        "callExpression": "registerFastifyApiSubscriptionAsync",
+        "sourcePath": "src/features/transport/registerAuthorizedFastifyApiAsync.ts"
+      },
+      {
+        "fromSymbol": "registerAuthorizedFastifyApiAsync",
+        "toSymbol": "registerFastifyApiAsync",
+        "callExpression": "registerFastifyApiAsync",
         "sourcePath": "src/features/transport/registerAuthorizedFastifyApiAsync.ts"
       },
       {
@@ -3076,8 +3314,8 @@
       },
       {
         "fromSymbol": "src/features/transport/registerFastifyApiAsync.ts",
-        "toSymbol": "joinPrefix",
-        "callExpression": "joinPrefix",
+        "toSymbol": "resolveFastifyApiPath",
+        "callExpression": "resolveFastifyApiPath",
         "sourcePath": "src/features/transport/registerFastifyApiAsync.ts"
       },
       {
@@ -3097,6 +3335,54 @@
         "toSymbol": "handler",
         "callExpression": "handler",
         "sourcePath": "src/features/transport/registerFastifyApiAsync.ts"
+      },
+      {
+        "fromSymbol": "registerFastifyApiSubscriptionAsync",
+        "toSymbol": "resolveFastifyApiPath",
+        "callExpression": "resolveFastifyApiPath",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/transport/registerFastifyApiSubscriptionAsync.ts",
+        "toSymbol": "toFastifyApiRequest",
+        "callExpression": "toFastifyApiRequest",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/transport/registerFastifyApiSubscriptionAsync.ts",
+        "toSymbol": "readOperationId",
+        "callExpression": "readOperationId",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts"
+      },
+      {
+        "fromSymbol": "listener",
+        "toSymbol": "formatFastifySseInvalidation",
+        "callExpression": "formatFastifySseInvalidation",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/transport/registerFastifyApiSubscriptionAsync.ts",
+        "toSymbol": "sendFastifyApiResponse",
+        "callExpression": "sendFastifyApiResponse",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/transport/registerFastifyApiSubscriptionAsync.ts",
+        "toSymbol": "attachFastifySubscriptionDisposal",
+        "callExpression": "attachFastifySubscriptionDisposal",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts"
+      },
+      {
+        "fromSymbol": "close",
+        "toSymbol": "dispose",
+        "callExpression": "dispose",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts"
+      },
+      {
+        "fromSymbol": "attachFastifySubscriptionDisposal",
+        "toSymbol": "close",
+        "callExpression": "close",
+        "sourcePath": "src/features/transport/registerFastifyApiSubscriptionAsync.ts"
       },
       {
         "fromSymbol": "src/features/transport/registerTrustedExternalApiBrokerFastifyAsync.test.ts",
@@ -3258,7 +3544,7 @@
         "fromSymbol": "readStringRecord",
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
-        "sourcePath": "src/features/transport/registerTrustedExternalApiBrokerFastifyAsync.ts"
+        "sourcePath": "src/features/transport/utils/readStringRecord.ts"
       }
     ],
     "typeReferences": [
@@ -3379,7 +3665,7 @@
       },
       {
         "fromSymbol": "registerAuthorizedFastifyApiAsync",
-        "toType": "RegisterFastifyApiOptions",
+        "toType": "RegisterAuthorizedFastifyApiOptions",
         "sourcePath": "src/features/transport/registerAuthorizedFastifyApiAsync.ts"
       },
       {
@@ -3484,12 +3770,27 @@
       },
       {
         "fromSymbol": "ComposeAuthorizedApiRuntimeOptions",
+        "toType": "ApiDatabaseComposition",
+        "sourcePath": "node_modules/@ankhorage/api/dist/types/api.d.ts"
+      },
+      {
+        "fromSymbol": "ComposeAuthorizedApiRuntimeOptions",
         "toType": "ApiHandlerResolver",
         "sourcePath": "node_modules/@ankhorage/api/dist/types/api.d.ts"
       },
       {
         "fromSymbol": "ComposeAuthorizedApiRuntimeOptions",
+        "toType": "ApiSubscriptionHandler",
+        "sourcePath": "node_modules/@ankhorage/api/dist/types/api.d.ts"
+      },
+      {
+        "fromSymbol": "ComposeAuthorizedApiRuntimeOptions",
         "toType": "InternalRestApiDefinition",
+        "sourcePath": "node_modules/@ankhorage/api/dist/types/api.d.ts"
+      },
+      {
+        "fromSymbol": "ComposeAuthorizedApiRuntimeOptions",
+        "toType": "Readonly",
         "sourcePath": "node_modules/@ankhorage/api/dist/types/api.d.ts"
       },
       {
@@ -4384,6 +4685,11 @@
       },
       {
         "fromSymbol": "RegisterTrustedExternalApiBrokerFastifyOptions",
+        "toType": "AbortSignal",
+        "sourcePath": "src/types/fastify.ts"
+      },
+      {
+        "fromSymbol": "RegisterTrustedExternalApiBrokerFastifyOptions",
         "toType": "FastifyAuthenticatedCaller",
         "sourcePath": "src/types/fastify.ts"
       },
@@ -4415,6 +4721,11 @@
       {
         "fromSymbol": "RegisterTrustedExternalApiBrokerFastifyOptions",
         "toType": "TrustedExternalApiOperation",
+        "sourcePath": "src/types/fastify.ts"
+      },
+      {
+        "fromSymbol": "RegisterTrustedExternalApiBrokerFastifyOptions",
+        "toType": "TrustedExternalApiResolvedOperation",
         "sourcePath": "src/types/fastify.ts"
       }
     ],

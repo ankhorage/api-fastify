@@ -10,7 +10,7 @@
     "modulePath": "node_modules/@ankhorage/api/dist/types/api.d.ts",
     "sourceLocation": {
       "filePath": "node_modules/@ankhorage/api/dist/types/api.d.ts",
-      "line": 66,
+      "line": 108,
       "column": 1
     },
     "exportPaths": [
@@ -34,6 +34,13 @@
         "description": null
       },
       {
+        "name": "database",
+        "kind": "property",
+        "type": "ApiDatabaseComposition",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "definition",
         "kind": "property",
         "type": "InternalRestApiDefinition",
@@ -45,6 +52,13 @@
         "kind": "property",
         "type": "ApiHandlerResolver",
         "required": true,
+        "description": null
+      },
+      {
+        "name": "subscriptions",
+        "kind": "property",
+        "type": "Readonly<Record<string, ApiSubscriptionHandler>>",
+        "required": false,
         "description": null
       }
     ],
@@ -61,7 +75,7 @@
     "modulePath": "src/features/transport/createFastifyApiAdapter.ts",
     "sourceLocation": {
       "filePath": "src/features/transport/createFastifyApiAdapter.ts",
-      "line": 11,
+      "line": 10,
       "column": 1
     },
     "exportPaths": [
@@ -92,7 +106,7 @@
     "modulePath": "src/features/host/createFastifyApiServer.ts",
     "sourceLocation": {
       "filePath": "src/features/host/createFastifyApiServer.ts",
-      "line": 7,
+      "line": 4,
       "column": 1
     },
     "exportPaths": [
@@ -131,7 +145,7 @@
     "modulePath": "src/types/fastify.ts",
     "sourceLocation": {
       "filePath": "src/types/fastify.ts",
-      "line": 24,
+      "line": 20,
       "column": 1
     },
     "exportPaths": [
@@ -171,7 +185,7 @@
     "modulePath": "src/types/fastify.ts",
     "sourceLocation": {
       "filePath": "src/types/fastify.ts",
-      "line": 30,
+      "line": 26,
       "column": 1
     },
     "exportPaths": [
@@ -334,7 +348,7 @@
     "signatures": [],
     "members": [
       {
-        "name": "__@asyncDispose@1584",
+        "name": "__@asyncDispose@1682",
         "kind": "method",
         "type": "() => Promise<undefined>",
         "required": true,
@@ -886,7 +900,7 @@
     "modulePath": "src/types/fastify.ts",
     "sourceLocation": {
       "filePath": "src/types/fastify.ts",
-      "line": 36,
+      "line": 39,
       "column": 1
     },
     "exportPaths": [
@@ -1731,7 +1745,7 @@
     "modulePath": "src/features/transport/registerAuthorizedFastifyApiAsync.ts",
     "sourceLocation": {
       "filePath": "src/features/transport/registerAuthorizedFastifyApiAsync.ts",
-      "line": 14,
+      "line": 17,
       "column": 1
     },
     "exportPaths": [
@@ -1741,11 +1755,11 @@
       "ComposeAuthorizedApiRuntimeOptions",
       "FastifyInstance",
       "FastifyRegisteredOperation",
-      "RegisterFastifyApiOptions"
+      "RegisterAuthorizedFastifyApiOptions"
     ],
     "signatures": [
       {
-        "label": "(server: FastifyInstance<import(\"fastify\").RawServerDefault, import(\"node:http\").IncomingMessage, import(\"node:http\").ServerResponse<import(\"node:http\").IncomingMessage>, import(\"fastify\").FastifyBaseLogger, import(\"fastify\").FastifyTypeProviderDefault>, composition: ComposeAuthorizedApiRuntimeOptions, options?: RegisterFastifyApiOptions) => Promise<readonly FastifyRegisteredOperation[]>",
+        "label": "(server: FastifyInstance<import(\"fastify\").RawServerDefault, import(\"node:http\").IncomingMessage, import(\"node:http\").ServerResponse<import(\"node:http\").IncomingMessage>, import(\"fastify\").FastifyBaseLogger, import(\"fastify\").FastifyTypeProviderDefault>, composition: ComposeAuthorizedApiRuntimeOptions, options?: RegisterAuthorizedFastifyApiOptions) => Promise<readonly FastifyRegisteredOperation[]>",
         "parameters": [
           {
             "name": "composition",
@@ -1755,7 +1769,7 @@
           },
           {
             "name": "options",
-            "type": "RegisterFastifyApiOptions",
+            "type": "RegisterAuthorizedFastifyApiOptions",
             "required": false,
             "description": null
           },
@@ -1774,6 +1788,43 @@
     "structuredRows": []
   },
   {
+    "name": "RegisterAuthorizedFastifyApiOptions",
+    "title": null,
+    "description": "Explicitly enable the authenticated SSE invalidation transport on an authorized API runtime.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/fastify.ts",
+    "sourceLocation": {
+      "filePath": "src/types/fastify.ts",
+      "line": 33,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apiFastify.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "prefix",
+        "kind": "property",
+        "type": "string",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "subscription",
+        "kind": "property",
+        "type": "{ readonly enabled: true; }",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "registerFastifyApiAsync",
     "title": null,
     "description": "Register every runtime operation as a Fastify route using one shared transport adapter.",
@@ -1784,7 +1835,7 @@
     "modulePath": "src/features/transport/registerFastifyApiAsync.ts",
     "sourceLocation": {
       "filePath": "src/features/transport/registerFastifyApiAsync.ts",
-      "line": 16,
+      "line": 19,
       "column": 1
     },
     "exportPaths": [
@@ -1836,7 +1887,7 @@
     "modulePath": "src/types/fastify.ts",
     "sourceLocation": {
       "filePath": "src/types/fastify.ts",
-      "line": 32,
+      "line": 28,
       "column": 1
     },
     "exportPaths": [
@@ -1911,7 +1962,7 @@
     "modulePath": "src/features/transport/registerTrustedExternalApiBrokerFastifyAsync.ts",
     "sourceLocation": {
       "filePath": "src/features/transport/registerTrustedExternalApiBrokerFastifyAsync.ts",
-      "line": 21,
+      "line": 24,
       "column": 1
     },
     "exportPaths": [
@@ -1957,7 +2008,7 @@
     "modulePath": "src/types/fastify.ts",
     "sourceLocation": {
       "filePath": "src/types/fastify.ts",
-      "line": 42,
+      "line": 45,
       "column": 1
     },
     "exportPaths": [
@@ -1972,7 +2023,7 @@
       {
         "name": "authenticateCallerAsync",
         "kind": "property",
-        "type": "(request: FastifyRequest) => FastifyAuthenticatedCaller | undefined | Promise<FastifyAuthenticatedCaller | undefined>",
+        "type": "(request: FastifyRequest) => FastifyAuthenticatedCaller | Promise<FastifyAuthenticatedCaller | undefined> | undefined",
         "required": true,
         "description": null
       },
@@ -1986,35 +2037,35 @@
       {
         "name": "executeOperationAsync",
         "kind": "property",
-        "type": "(input: { readonly operation: import(\"@ankhorage/api\").TrustedExternalApiOperation; readonly input: unknown; readonly credentials?: import(\"@ankhorage/api\").TrustedExternalApiCredentials; }) => import(\"@ankhorage/api\").TrustedExternalApiExecutionResult | Promise<import(\"@ankhorage/api\").TrustedExternalApiExecutionResult>",
+        "type": "(input: { readonly executionContext: unknown; readonly input: unknown; readonly operation: import(\"@ankhorage/api\").TrustedExternalApiOperation; readonly credentials?: import(\"@ankhorage/api\").TrustedExternalApiCredentials; readonly signal?: AbortSignal; }) => Promise<import(\"@ankhorage/api\").TrustedExternalApiExecutionResult> | import(\"@ankhorage/api\").TrustedExternalApiExecutionResult",
         "required": true,
         "description": null
       },
       {
         "name": "resolveCredentialsAsync",
         "kind": "property",
-        "type": "(input: { readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; readonly operation: import(\"@ankhorage/api\").TrustedExternalApiOperation; }) => import(\"@ankhorage/api\").TrustedExternalApiCredentials | undefined | Promise<import(\"@ankhorage/api\").TrustedExternalApiCredentials | undefined>",
+        "type": "(input: { readonly caller: TrustedExternalApiBrokerContext[\"caller\"]; readonly executionContext: unknown; readonly operation: import(\"@ankhorage/api\").TrustedExternalApiOperation; readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; }) => Promise<import(\"@ankhorage/api\").TrustedExternalApiCredentials | undefined> | import(\"@ankhorage/api\").TrustedExternalApiCredentials | undefined",
         "required": true,
         "description": null
       },
       {
         "name": "resolveOperationAsync",
         "kind": "property",
-        "type": "(input: { readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; readonly request: import(\"@ankhorage/api\").TrustedExternalApiBrokerRequest; }) => import(\"@ankhorage/api\").TrustedExternalApiOperation | undefined | Promise<import(\"@ankhorage/api\").TrustedExternalApiOperation | undefined>",
+        "type": "(input: { readonly request: import(\"@ankhorage/api\").TrustedExternalApiBrokerRequest; readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; }) => import(\"@ankhorage/api\").TrustedExternalApiResolvedOperation<unknown> | Promise<import(\"@ankhorage/api\").TrustedExternalApiResolvedOperation<unknown> | undefined> | undefined",
         "required": true,
         "description": null
       },
       {
         "name": "resolveScopeAsync",
         "kind": "property",
-        "type": "(input: { readonly request: FastifyRequest; readonly caller: FastifyAuthenticatedCaller; }) => TrustedExternalApiBrokerContext[\"scope\"] | undefined | Promise<TrustedExternalApiBrokerContext[\"scope\"] | undefined>",
+        "type": "(input: { readonly caller: FastifyAuthenticatedCaller; readonly request: FastifyRequest; }) => Promise<TrustedExternalApiBrokerContext[\"scope\"] | undefined> | TrustedExternalApiBrokerContext[\"scope\"] | undefined",
         "required": true,
         "description": null
       },
       {
         "name": "validateInputAsync",
         "kind": "property",
-        "type": "(input: { readonly operation: import(\"@ankhorage/api\").TrustedExternalApiOperation; readonly input: unknown; }) => unknown",
+        "type": "(input: { readonly input: unknown; readonly operation: import(\"@ankhorage/api\").TrustedExternalApiOperation; }) => unknown",
         "required": true,
         "description": null
       }

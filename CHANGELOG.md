@@ -1,5 +1,15 @@
 # @ankhorage/api-fastify
 
+## 0.5.0
+
+### Minor Changes
+
+- 783bdfa: Add an explicitly enabled authorized Server-Sent Events transport for API invalidation subscriptions.
+
+### Patch Changes
+
+- a26a0ee: Support Contracts 27 in the Fastify adapter.
+
 ## 0.4.0
 
 ### Minor Changes

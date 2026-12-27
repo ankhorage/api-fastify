@@ -13,12 +13,18 @@ graph LR
   module_src_features_host_createFastifyApiServer_ts["src/features/host/createFastifyApiServer.ts"]
   module_src_features_host_registerFastifyCorsAsync_ts["src/features/host/registerFastifyCorsAsync.ts"]
   module_src_features_transport_createFastifyApiAdapter_ts["src/features/transport/createFastifyApiAdapter.ts"]
+  module_src_features_transport_formatFastifySseInvalidation_test_ts["src/features/transport/formatFastifySseInvalidation.test.ts"]
+  module_src_features_transport_formatFastifySseInvalidation_ts["src/features/transport/formatFastifySseInvalidation.ts"]
   module_src_features_transport_registerAuthorizedFastifyApiAsync_ts["src/features/transport/registerAuthorizedFastifyApiAsync.ts"]
   module_src_features_transport_registerFastifyApiAsync_test_ts["src/features/transport/registerFastifyApiAsync.test.ts"]
   module_src_features_transport_registerFastifyApiAsync_ts["src/features/transport/registerFastifyApiAsync.ts"]
+  module_src_features_transport_registerFastifyApiSubscriptionAsync_ts["src/features/transport/registerFastifyApiSubscriptionAsync.ts"]
   module_src_features_transport_registerTrustedExternalApiBrokerFastifyAsync_test_ts["src/features/transport/registerTrustedExternalApiBrokerFastifyAsync.test.ts"]
   module_src_features_transport_registerTrustedExternalApiBrokerFastifyAsync_ts["src/features/transport/registerTrustedExternalApiBrokerFastifyAsync.ts"]
+  module_src_features_transport_resolveFastifyApiPath_ts["src/features/transport/resolveFastifyApiPath.ts"]
   module_src_features_transport_sendFastifyApiResponse_ts["src/features/transport/sendFastifyApiResponse.ts"]
+  module_src_features_transport_utils_isRecord_ts["src/features/transport/utils/isRecord.ts"]
+  module_src_features_transport_utils_readStringRecord_ts["src/features/transport/utils/readStringRecord.ts"]
   module_src_types_fastify_ts["src/types/fastify.ts"]
   export_ComposeAuthorizedApiRuntimeOptions["ComposeAuthorizedApiRuntimeOptions"]
   module_node_modules__ankhorage_api_dist_types_api_d_ts --> export_ComposeAuthorizedApiRuntimeOptions
@@ -62,7 +68,9 @@ graph LR
   export_registerAuthorizedFastifyApiAsync -.-> export_ComposeAuthorizedApiRuntimeOptions
   export_registerAuthorizedFastifyApiAsync -.-> export_FastifyInstance
   export_registerAuthorizedFastifyApiAsync -.-> export_FastifyRegisteredOperation
-  export_registerAuthorizedFastifyApiAsync -.-> export_RegisterFastifyApiOptions
+  export_registerAuthorizedFastifyApiAsync -.-> export_RegisterAuthorizedFastifyApiOptions
+  export_RegisterAuthorizedFastifyApiOptions["RegisterAuthorizedFastifyApiOptions"]
+  module_src_types_fastify_ts --> export_RegisterAuthorizedFastifyApiOptions
   export_registerFastifyApiAsync["registerFastifyApiAsync"]
   module_src_features_transport_registerFastifyApiAsync_ts --> export_registerFastifyApiAsync
   export_registerFastifyApiAsync -.-> export_FastifyInstance
