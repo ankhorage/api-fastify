@@ -1,7 +1,10 @@
-import type { ApiRequest, ApiTransportAdapter } from "@ankhorage/api";
+import type { ApiRequest, ApiTransportAdapter } from '@ankhorage/api';
 
-import type { FastifyApiTransportRequest } from "../../types/fastify.js";
-import { sendFastifyApiResponse } from "./sendFastifyApiResponse.js";
+import type { FastifyApiTransportRequest } from '../../types/fastify.js';
+
+import { sendFastifyApiResponse } from './sendFastifyApiResponse.js';
+import { isRecord } from './utils/isRecord.js';
+import { readStringRecord } from './utils/readStringRecord.js';
 
 /*** Create the Fastify transport mapper for the canonical Ankhorage API runtime. */
 export function createFastifyApiAdapter(): ApiTransportAdapter<
@@ -27,57 +30,38 @@ export function toFastifyApiRequest(
     params: readStringRecord(transport.request.params),
     query: readQueryRecord(transport.request.query),
     headers: readHeaders(transport.request.headers),
-    ...(transport.request.body === undefined
-      ? {}
-      : { body: transport.request.body }),
+    ...(transport.request.body === undefined ? {} : { body: transport.request.body }),
   };
 }
 
-/*** Normalize unknown route params into string values. */
-function readStringRecord(value: unknown): Readonly<Record<string, string>> {
-  if (!isRecord(value)) return {};
-  return Object.fromEntries(
-    Object.entries(value).filter(
-      (entry): entry is [string, string] => typeof entry[1] === "string",
-    ),
-  );
-}
-
 /*** Normalize Fastify query values to the portable API query contract. */
-function readQueryRecord(
-  value: unknown,
-): Readonly<Record<string, string | readonly string[]>> {
+function readQueryRecord(value: unknown): Readonly<Record<string, readonly string[] | string>> {
   if (!isRecord(value)) return {};
-  const entries = Object.entries(value).flatMap<
-    readonly [string, string | readonly string[]]
-  >(([name, item]) => {
-    if (typeof item === "string") return [[name, item]];
-    if (
-      Array.isArray(item) &&
-      item.every((entry): entry is string => typeof entry === "string")
-    ) {
-      return [[name, item]];
-    }
-    return [];
-  });
+  const entries = Object.entries(value).flatMap<readonly [string, readonly string[] | string]>(
+    ([name, item]) => {
+      if (typeof item === 'string') return [[name, item]];
+      if (
+        Array.isArray(item) &&
+        item.every((entry): entry is string => typeof entry === 'string')
+      ) {
+        return [[name, item]];
+      }
+      return [];
+    },
+  );
 
   return Object.fromEntries(entries);
 }
 
 /*** Normalize Fastify headers into one stable string-valued record. */
 function readHeaders(
-  headers: Readonly<Record<string, string | readonly string[] | undefined>>,
+  headers: Readonly<Record<string, readonly string[] | string | undefined>>,
 ): Readonly<Record<string, string>> {
   return Object.fromEntries(
     Object.entries(headers).flatMap(([name, value]) => {
-      if (typeof value === "string") return [[name, value] as const];
-      if (Array.isArray(value)) return [[name, value.join(", ")] as const];
+      if (typeof value === 'string') return [[name, value] as const];
+      if (Array.isArray(value)) return [[name, value.join(', ')] as const];
       return [];
     }),
   );
-}
-
-/*** Detect a record at the external transport boundary. */
-function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
 }

@@ -1,28 +1,29 @@
-import type { AnkhRuntimeCommandProvider } from "@ankhorage/ankh";
-import type { Capability } from "@ankhorage/contracts/capability";
+import type { AnkhRuntimeCommandProvider } from '@ankhorage/ankh';
+import type { Capability } from '@ankhorage/contracts/capability';
 
-import packageJson from "../../package.json" with { type: "json" };
-import { CAPABILITIES } from "../capabilities/index.js";
-import { runRoutesCommandAsync } from "./commands/routes.js";
+import packageJson from '../../package.json' with { type: 'json' };
+import { CAPABILITIES } from '../capabilities/index.js';
+
+import { runRoutesCommandAsync } from './commands/routes.js';
 
 /*** Create the Ankh provider for api-fastify adapter inspection commands. */
 export function createApiAdapterCliProvider(): AnkhRuntimeCommandProvider {
   return {
     id: packageJson.name,
-    category: "api-fastify",
+    category: 'api-fastify',
     version: packageJson.version,
     capabilities: CAPABILITIES,
     commands: [
       {
-        path: ["routes"],
-        capability: "api-fastify.routes" satisfies Capability["id"],
+        path: ['routes'],
+        capability: 'api-fastify.routes' satisfies Capability['id'],
         summary:
-          "Inspect the Fastify route projection for a portable internal REST API definition.",
+          'Inspect the Fastify route projection for a portable internal REST API definition.',
       },
     ],
     handlers: [
       {
-        path: ["routes"],
+        path: ['routes'],
         handler: runRoutesCommandAsync,
       },
     ],

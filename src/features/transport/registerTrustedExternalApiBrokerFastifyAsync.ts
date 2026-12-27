@@ -1,20 +1,23 @@
+import type { FastifyInstance, FastifyRequest } from 'fastify';
+
 import {
   type ApiResponse,
   createTrustedExternalApiBroker,
   type TrustedExternalApiBrokerContext,
   type TrustedExternalApiBrokerRequest,
-} from "@ankhorage/api";
-import type { FastifyInstance, FastifyRequest } from "fastify";
+} from '@ankhorage/api';
 
 import type {
   FastifyAuthenticatedCaller,
   FastifyTrustedExternalApiBrokerRoute,
   RegisterTrustedExternalApiBrokerFastifyOptions,
-} from "../../types/fastify.js";
-import { sendFastifyApiResponse } from "./sendFastifyApiResponse.js";
+} from '../../types/fastify.js';
 
-const trustedExternalApiBrokerPath =
-  "/api/runtime/external/:apiId/:endpointId/:operationId";
+import { sendFastifyApiResponse } from './sendFastifyApiResponse.js';
+import { isRecord } from './utils/isRecord.js';
+import { readStringRecord } from './utils/readStringRecord.js';
+
+const trustedExternalApiBrokerPath = '/api/runtime/external/:apiId/:endpointId/:operationId';
 const trustedExternalApiBrokerBodyLimit = 1_048_576;
 
 /*** Register the deployable Fastify transport for trusted generated-app external API operations. */
@@ -82,7 +85,7 @@ async function resolveScopeAsync(
   request: FastifyRequest,
   caller: FastifyAuthenticatedCaller,
   options: RegisterTrustedExternalApiBrokerFastifyOptions,
-): Promise<TrustedExternalApiBrokerContext["scope"] | undefined> {
+): Promise<TrustedExternalApiBrokerContext['scope'] | undefined> {
   try {
     const scope = await options.resolveScopeAsync({ request, caller });
     return isTrustedScope(scope) ? scope : undefined;
@@ -92,16 +95,14 @@ async function resolveScopeAsync(
 }
 
 /*** Read the only client-controlled broker values from an exact Fastify route and bounded request body. */
-function readBrokerRequest(
-  request: FastifyRequest,
-): TrustedExternalApiBrokerRequest | undefined {
+function readBrokerRequest(request: FastifyRequest): TrustedExternalApiBrokerRequest | undefined {
   const params = readStringRecord(request.params);
   const { apiId, endpointId, operationId } = params;
   if (!apiId || !endpointId || !operationId) return undefined;
 
   const body = request.body === undefined ? {} : request.body;
   if (!isRecord(body)) return undefined;
-  if (Object.keys(body).some((name) => name !== "input")) return undefined;
+  if (Object.keys(body).some((name) => name !== 'input')) return undefined;
 
   return {
     apiId,
@@ -112,44 +113,27 @@ function readBrokerRequest(
 }
 
 /*** Accept only a fully specified server-owned generated-app application scope. */
-function isTrustedScope(
-  value: unknown,
-): value is TrustedExternalApiBrokerContext["scope"] {
+function isTrustedScope(value: unknown): value is TrustedExternalApiBrokerContext['scope'] {
   if (!isRecord(value)) return false;
   return [value.appId, value.projectId, value.environment].every(
-    (item) => typeof item === "string" && item.trim().length > 0,
+    (item) => typeof item === 'string' && item.trim().length > 0,
   );
-}
-
-/*** Normalize Fastify route params into string values. */
-function readStringRecord(value: unknown): Readonly<Record<string, string>> {
-  if (!isRecord(value)) return {};
-  return Object.fromEntries(
-    Object.entries(value).filter(
-      (entry): entry is [string, string] => typeof entry[1] === "string",
-    ),
-  );
-}
-
-/*** Detect one record at the Fastify transport boundary. */
-function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 const unauthorizedResponse: ApiResponse = {
   status: 401,
   headers: {},
-  body: { error: { code: "unauthorized" } },
+  body: { error: { code: 'unauthorized' } },
 };
 
 const forbiddenResponse: ApiResponse = {
   status: 403,
   headers: {},
-  body: { error: { code: "forbidden" } },
+  body: { error: { code: 'forbidden' } },
 };
 
 const invalidRequestResponse: ApiResponse = {
   status: 400,
   headers: {},
-  body: { error: { code: "invalid_request" } },
+  body: { error: { code: 'invalid_request' } },
 };

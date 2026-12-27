@@ -1,17 +1,19 @@
+import type { FastifyInstance, HTTPMethods } from 'fastify';
+
 import {
   type ApiOperationBinding,
   type ApiRuntime,
   createApiTransportHandler,
-} from "@ankhorage/api";
-import type { FastifyInstance, HTTPMethods } from "fastify";
+} from '@ankhorage/api';
 
 import type {
   FastifyApiTransportRequest,
   FastifyRegisteredOperation,
   RegisterFastifyApiOptions,
-} from "../../types/fastify.js";
-import { createFastifyApiAdapter } from "./createFastifyApiAdapter.js";
-import { resolveFastifyApiPath } from "./resolveFastifyApiPath.js";
+} from '../../types/fastify.js';
+
+import { createFastifyApiAdapter } from './createFastifyApiAdapter.js';
+import { resolveFastifyApiPath } from './resolveFastifyApiPath.js';
 
 /*** Register every runtime operation as a Fastify route using one shared transport adapter. */
 export async function registerFastifyApiAsync(
@@ -22,10 +24,11 @@ export async function registerFastifyApiAsync(
   const adapter = createFastifyApiAdapter();
   const registered = runtime.bindings.map((binding) => {
     const path = resolveFastifyApiPath(options.prefix, binding.path);
-    const handler = createApiTransportHandler<
-      FastifyApiTransportRequest,
-      unknown
-    >(runtime, adapter, binding);
+    const handler = createApiTransportHandler<FastifyApiTransportRequest, unknown>(
+      runtime,
+      adapter,
+      binding,
+    );
 
     server.route({
       method: toFastifyMethod(binding),
@@ -43,13 +46,13 @@ export async function registerFastifyApiAsync(
 /*** Map one portable HTTP method onto the Fastify method union. */
 function toFastifyMethod(binding: ApiOperationBinding): HTTPMethods {
   switch (binding.method) {
-    case "DELETE":
-    case "GET":
-    case "HEAD":
-    case "OPTIONS":
-    case "PATCH":
-    case "POST":
-    case "PUT":
+    case 'DELETE':
+    case 'GET':
+    case 'HEAD':
+    case 'OPTIONS':
+    case 'PATCH':
+    case 'POST':
+    case 'PUT':
       return binding.method;
     default:
       throw new Error(

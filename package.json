@@ -1,35 +1,35 @@
 {
   "name": "@ankhorage/api-fastify",
   "version": "0.4.0",
-  "type": "module",
   "description": "Fastify transport adapter and host integration for the Ankhorage API runtime.",
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/ankhorage/api-fastify.git"
-  },
-  "homepage": "https://github.com/ankhorage/api-fastify#readme",
-  "bugs": {
-    "url": "https://github.com/ankhorage/api-fastify/issues"
-  },
   "keywords": [
+    "adapter",
     "ankhorage",
     "api",
-    "adapter",
     "fastify",
     "http",
     "ports-and-adapters",
     "rest",
     "typescript"
   ],
+  "license": "MIT",
+  "homepage": "https://github.com/ankhorage/api-fastify#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ankhorage/api-fastify.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ankhorage/api-fastify/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "bun@1.4.5",
+  "publishConfig": {
+    "access": "public"
+  },
   "sideEffects": false,
-  "files": [
-    "dist",
-    "README.md",
-    "CHANGELOG.md",
-    "LICENSE",
-    "examples"
-  ],
   "exports": {
     ".": {
       "types": "./dist/apiFastify.d.ts",
@@ -45,43 +45,13 @@
       "import": "./dist/capabilities/index.js"
     }
   },
-  "publishConfig": {
-    "access": "public"
-  },
-  "engines": {
-    "node": ">=24"
-  },
-  "scripts": {
-    "build": "rm -rf dist tsconfig.tsbuildinfo && bun x tsc -p tsconfig.build.json",
-    "changeset": "ankhorage-changeset",
-    "changeset:status": "ankhorage-changeset status --since=origin/main",
-    "docs": "paradox",
-    "format": "ankhorage-prettier --write .",
-    "format:check": "ankhorage-prettier --check .",
-    "lint": "ankhorage-eslint . --max-warnings=0",
-    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
-    "prepack": "bun run build",
-    "test": "bun test src",
-    "typecheck": "bun x tsc --noEmit -p tsconfig.json",
-    "version-packages": "ankhorage-changeset version",
-    "knip:check": "ankhorage-knip"
-  },
-  "dependencies": {
-    "@ankhorage/ankh": "^0.13.1",
-    "@ankhorage/api": "^0.12.0",
-    "@ankhorage/contracts": "^31.4.0",
-    "@fastify/cors": "^11.3.0",
-    "fastify": "^5.12.5"
-  },
-  "devDependencies": {
-    "@ankhorage/devtools": "^2.10.9",
-    "@ankhorage/capability": "^0.2.1",
-    "@ankhorage/paradox": "^0.2.28",
-    "@types/bun": "^1.4.2",
-    "@types/node": "^26.6.4",
-    "typescript": "^6.0.3"
-  },
-  "packageManager": "bun@1.4.2",
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "examples"
+  ],
   "ankh": {
     "category": "api-fastify",
     "provider": "./dist/cli/index.js",
@@ -102,5 +72,36 @@
         "description": "Inspect the Fastify route projection for a portable internal REST API definition."
       }
     ]
+  },
+  "scripts": {
+    "build": "rm -rf dist tsconfig.tsbuildinfo && bun x tsc -p tsconfig.build.json",
+    "devtools:changeset:create": "ankh devtools changeset create",
+    "devtools:changeset:status": "ankh devtools changeset status",
+    "devtools:changeset:version": "ankh devtools changeset version",
+    "devtools:fallow:check": "ankh devtools fallow check",
+    "devtools:format:apply": "ankh devtools format apply",
+    "devtools:format:check": "ankh devtools format check",
+    "devtools:knip:check": "ankh devtools knip check",
+    "devtools:lint:apply": "ankh devtools lint apply",
+    "devtools:lint:check": "ankh devtools lint check",
+    "docs": "paradox",
+    "prepack": "bun run build",
+    "test": "bun test src",
+    "typecheck": "bun x tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ankhorage/ankh": "^0.13.1",
+    "@ankhorage/api": "^0.12.0",
+    "@ankhorage/contracts": "^31.4.0",
+    "@fastify/cors": "^11.3.0",
+    "fastify": "^5.12.5"
+  },
+  "devDependencies": {
+    "@ankhorage/capability": "^0.2.1",
+    "@ankhorage/devtools": "^3.4.77",
+    "@ankhorage/paradox": "^0.2.28",
+    "@types/bun": "^1.4.5",
+    "@types/node": "^26.6.4",
+    "typescript": "^6.0.3"
   }
 }
