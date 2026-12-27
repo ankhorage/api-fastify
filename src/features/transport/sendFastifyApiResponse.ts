@@ -1,6 +1,6 @@
-import type { ApiResponse } from "@ankhorage/api";
+import type { ApiResponse } from '@ankhorage/api';
 
-import type { FastifyApiTransportRequest } from "../../types/fastify.js";
+import type { FastifyApiTransportRequest } from '../../types/fastify.js';
 
 /*** Send one framework-neutral API response through the original Fastify reply object. */
 export function sendFastifyApiResponse(
@@ -11,7 +11,5 @@ export function sendFastifyApiResponse(
     transport.reply.header(name, value);
   }
   transport.reply.status(response.status);
-  return response.body === undefined
-    ? transport.reply.send()
-    : transport.reply.send(response.body);
+  return response.body === undefined ? transport.reply.send() : transport.reply.send(response.body);
 }

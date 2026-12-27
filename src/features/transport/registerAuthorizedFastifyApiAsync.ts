@@ -1,15 +1,17 @@
+import type { FastifyInstance } from 'fastify';
+
 import {
   composeAuthorizedApiRuntime,
   type ComposeAuthorizedApiRuntimeOptions,
-} from "@ankhorage/api";
-import type { FastifyInstance } from "fastify";
+} from '@ankhorage/api';
 
 import type {
   FastifyRegisteredOperation,
   RegisterAuthorizedFastifyApiOptions,
-} from "../../types/fastify.js";
-import { registerFastifyApiAsync } from "./registerFastifyApiAsync.js";
-import { registerFastifyApiSubscriptionAsync } from "./registerFastifyApiSubscriptionAsync.js";
+} from '../../types/fastify.js';
+
+import { registerFastifyApiAsync } from './registerFastifyApiAsync.js';
+import { registerFastifyApiSubscriptionAsync } from './registerFastifyApiSubscriptionAsync.js';
 
 /*** Compose authorized API handlers before registering their canonical operation bindings with Fastify. */
 export async function registerAuthorizedFastifyApiAsync(
